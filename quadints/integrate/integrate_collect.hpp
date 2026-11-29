@@ -1,7 +1,6 @@
 #ifndef QUADINTS_INTEGRATE_COLLECT_HPP
 #define QUADINTS_INTEGRATE_COLLECT_HPP
 #include <functional>
-#include <iostream>
 #include <utility>
 
 #include "quadints/common/aligned_array.hpp"
@@ -99,7 +98,8 @@ constexpr auto integrate2_collect(Func&& f, const Domain1& cell1, const Domain2&
         return linalg::quadratic_form<QuadRule1, QuadRule2>(func_arr) * cell1.mes() * cell2.mes();
     }
 #endif
-    if constexpr (has_batch_func2<Func, typename Domain1::point_type, typename Domain2::point_type, n_points>) {
+    if constexpr (has_batch_func2<Func, typename Domain1::point_type, typename Domain2::point_type, QuadRule1::n_points,
+                                  QuadRule2::n_points>) {
         func_arr = std::invoke(f, domain_points1, domain_points2);
     } else {
         for (size_t j = 0; j < QuadRule2::n_points; ++j) {
@@ -129,7 +129,7 @@ constexpr auto integrate2_collect(Func&& f, const Domain1& cell_x, const Domain2
 
     for (size_t j = 0; j < Ny; ++j) {
         for (size_t i = 0; i < Nx; ++i) {
-            func_arr[(j * Ny) + i] = std::invoke(f, domain_points_x[i], domain_points_y[j]);
+            func_arr[(j * Nx) + i] = std::invoke(f, domain_points_x[i], domain_points_y[j]);
         }
     }
 
