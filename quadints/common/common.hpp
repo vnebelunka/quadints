@@ -32,12 +32,12 @@ concept has_aligned_batch_func =
     std::invocable<Func&, const std::array<DomainPoint, N>&> &&
     common::is_aligned_array<std::invoke_result_t<Func&, const std::array<DomainPoint, N>&>, N, Alignment>;
 
-template <typename Func, typename DomainPointX, typename DomainPointY, std::size_t N>
+template <typename Func, typename DomainPointX, typename DomainPointY, std::size_t N, std::size_t M>
 concept has_batch_func2 =
-    requires(Func&& f, const std::array<DomainPointX, N>& ptsX, const std::array<DomainPointY, N>& ptsY) {
+    requires(Func&& f, const std::array<DomainPointX, N>& ptsX, const std::array<DomainPointY, M>& ptsY) {
         {
             f(ptsX, ptsY)
-        } -> std::convertible_to<std::array<std::invoke_result_t<Func, DomainPointX, DomainPointY>, N * N>>;
+        } -> std::convertible_to<std::array<std::invoke_result_t<Func, DomainPointX, DomainPointY>, N * M>>;
     };
 
 template <typename Func, typename DomainPointX, typename DomainPointY, size_t N, size_t M, size_t Alignment>
