@@ -90,6 +90,7 @@ TEST(split_triangle, depth1_midpoint_quadrature) {
     ASSERT_EQ(quad::n_points, 4);
     constexpr auto weights = quad::weights;
     constexpr auto check_if_constexpr_points = quad::points;
+    static_assert(check_if_constexpr_points.size() == 4);
     auto points = quad::points;
     std::ranges::sort(points, [](const barycentric_triangle<double>& a, const barycentric_triangle<double>& b) -> bool {
         return a.x() < b.x() || (a.x() == b.x() && a.y() < b.y());

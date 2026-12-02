@@ -1,0 +1,13 @@
+tag_prefix = "v"
+from_latest_tag = true
+ignore_merge_commits = true
+
+pre_bump_hooks = [
+    "sed -i \"s/^\\( *\\)VERSION [0-9.]*/\\1VERSION {{version}}/\" CMakeLists.txt",
+]
+
+[changelog]
+template = "remote"
+remote = "github.com"
+owner = "vnebelunka"
+repository = "quadints"

@@ -60,10 +60,10 @@ class TriangleIteratorStatic {
     static constexpr size_t levels = 1U << depth;
     static constexpr Scalar step = (1. / static_cast<Scalar>(levels));
     using bar_coords_t = std::array<point, 3>;
-    bar_coords_t current_triangle = {};
-    size_t cur_level = 0;
-    size_t cur_pos = 0;
-    bool upper = true;
+    size_t cur_level;
+    size_t cur_pos;
+    bool upper;
+    bar_coords_t current_triangle;
 
    public:
     using iterator_category = std::forward_iterator_tag;
@@ -95,14 +95,15 @@ template <typename Scalar>
 class TriangleIteratorDynamic {
     using point = barycentric_triangle<Scalar>;
     using dir = barycentric_direction<Scalar>;
-    size_t levels;
-    Scalar step;
     using bar_coords_t = std::array<point, 3>;
-    bar_coords_t current_triangle = {};
+
+    size_t depth;
     size_t cur_level = 0;
     size_t cur_pos = 0;
-    bool upper = true;
-    size_t depth;
+    bool upper;
+    size_t levels;
+    Scalar step;
+    bar_coords_t current_triangle;
 
    public:
     using iterator_category = std::forward_iterator_tag;
@@ -138,8 +139,6 @@ template <typename Scalar, size_t depth>
 struct TriangleRangeStatic {
     constexpr static auto size() -> size_t { return 1U << (2 * depth); }
     [[nodiscard]] constexpr auto begin() const -> TriangleIteratorStatic<Scalar, depth> {
-        constexpr double step = 1. / static_cast<double>(1U << depth);
-
         return TriangleIteratorStatic<Scalar, depth>(0, 0, true);
     }
     [[nodiscard]] constexpr auto end() const -> TriangleIteratorStatic<Scalar, depth> {
