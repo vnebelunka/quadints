@@ -120,10 +120,6 @@ if(BUILD_TESTS)
         GTest::gtest_main
     )
     gtest_discover_tests(sleef_tests)
-
-    if(COMPILER_SUPPORTS_AVX512 AND HOST_SUPPORTS_AVX512)
-      target_compile_options(sleef_tests PRIVATE -mavx512f)
-    endif()
   endif()
 endif()
 
