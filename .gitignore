@@ -1,2 +1,3 @@
-build/*
+build*
 bench_results/*
+compile_commands.json
