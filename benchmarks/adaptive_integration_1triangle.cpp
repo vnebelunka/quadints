@@ -17,7 +17,6 @@ template <typename QuadRule, typename Integrand>
 void BM_adaptive_integration(benchmark::State& state) {
     size_t n = 10'000;
     std::vector<Triangle> triangles = generate_random_triangles(n);
-    size_t depth;
     size_t total_depth = 0;
     auto get_depth = [&total_depth](CurrentIntegral<return_type<Integrand, Triangle>>,
                                     PreviousIntegral<return_type<Integrand, Triangle>>, size_t current_depth,
