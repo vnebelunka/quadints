@@ -20,6 +20,12 @@ option(QUADINTS_BUILD_BENCHMARKS "Build benchmarks" OFF)
 option(QUADINTS_ENABLE_AVX512 "Enable AVX-512 if supported" ON)
 option(QUADINTS_INSTALL "Generate install target" ${PROJECT_IS_TOP_LEVEL})
 
+# Adjust defaults when invoked via Meson
+if(CMAKE_TOOLCHAIN_FILE MATCHES "CMakeMesonToolchainFile")
+  set(QUADINTS_BUILD_TESTS OFF CACHE BOOL "Build unit tests" FORCE)
+  set(QUADINTS_INSTALL OFF CACHE BOOL "Generate install target" FORCE)
+endif()
+
 #
 # build
 #
