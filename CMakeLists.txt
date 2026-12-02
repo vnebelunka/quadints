@@ -20,6 +20,8 @@ target_include_directories(integration_lib INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
     $<INSTALL_INTERFACE:include>
 )
+target_compile_definitions(integration_lib INTERFACE cxx_std_20)
+
 if(MSVC)
   set(AVX512_FLAG "/arch:AVX512")
 else()
@@ -103,7 +105,6 @@ if(BUILD_TESTS)
             integration_lib
             gtest_main
     )
-  target_compile_features(integration_tests PRIVATE cxx_std_20)
 
   find_package(sleef CONFIG QUIET)
 
@@ -118,7 +119,6 @@ if(BUILD_TESTS)
         sleef::sleef
         GTest::gtest_main
     )
-    target_compile_features(sleef_tests PRIVATE cxx_std_20)
     gtest_discover_tests(sleef_tests)
 
     if(COMPILER_SUPPORTS_AVX512 AND HOST_SUPPORTS_AVX512)
