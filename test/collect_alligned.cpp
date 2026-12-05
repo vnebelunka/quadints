@@ -68,7 +68,6 @@ TEST(BatchAlignTest, RejectsUnalignedBatchFunction) {
 template <std::size_t N>
 void check_batch_results() {
     cos10 f{10.0};
-
     std::array<point_type, N> points{};
 
     for (std::size_t i = 0; i < N; ++i) {

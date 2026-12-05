@@ -29,24 +29,31 @@ function(quadints_add_test)
   gtest_discover_tests(${ARG_NAME})
 endfunction()
 
-quadints_add_test(
-  NAME integration_tests
-  SOURCES
-    segment_1d.cpp
-    triangle_2d.cpp
-    product.cpp
-    split_triangle.cpp
-    triangle_adaptive.cpp
-    triangle_adaptive_callback.cpp
-    dynamic_integration.cpp
-    collect_with_buffer.cpp
+set(INTEGRATION_TEST_SOURCES
+  segment_1d.cpp
+  triangle_2d.cpp
+  product.cpp
+  split_triangle.cpp
+  triangle_adaptive.cpp
+  triangle_adaptive_callback.cpp
+  dynamic_integration.cpp
+  collect_with_buffer.cpp
+  collect_alligned.cpp
 )
+
+foreach(TEST_SRC ${INTEGRATION_TEST_SOURCES})
+  get_filename_component(TEST_NAME ${TEST_SRC} NAME_WE)
+  quadints_add_test(
+    NAME ${TEST_NAME}
+    SOURCES ${TEST_SRC}
+  )
+endforeach()
 
 find_package(sleef CONFIG QUIET)
 if(sleef_FOUND)
   message(STATUS "SLEEF found: enabling sleef_tests")
   quadints_add_test(
-    NAME sleef_tests
+    NAME cos10_batch
     SOURCES cos10_batch.cpp
     LIBS sleef::sleef
   )
