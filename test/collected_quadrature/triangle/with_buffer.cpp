@@ -66,6 +66,13 @@ TEST_P(WithBufferTest, size_7_depth_0_array) {
     ASSERT_NEAR(result, integrand.exact(tri_case.tri), 1e-12) << tri_case.name << " / " << integrand.name;
 }
 
+TEST_P(WithBufferTest, too_small_buff) {
+    const auto& [tri_case, integrand] = GetParam();
+    auto integrator = CollectedQuadratureDynamic<TriangleQuadrature<double, 7>>(0);
+    std::array<double, 4> buff{};
+    ASSERT_THROW({ detail::integrate_collect(integrand.func, tri_case.tri, integrator, buff); }, std::invalid_argument);
+}
+
 }  // namespace
 
 INSTANTIATE_TEST_SUITE_P(Triangles, WithBufferTest,
