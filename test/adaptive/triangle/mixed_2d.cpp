@@ -26,11 +26,11 @@ void RunComplexExpMixedCheck() {
     const auto expected = std::pow((1.0 + 1.0i) / 2. * std::exp(1.0) - 1.0i - (1.0 - 1.0i) / 2. * std::exp(1.0i), 2);
 
     const auto [value, depth, converged] =
-        IntegrateWithDepth2D<QuadratureX, QuadratureY>(func, kUnitTriangle, kUnitTriangle, 1e-5);
+        IntegrateWithDepth2D<QuadratureX, QuadratureY>(func, kUnitTriangle, kUnitTriangle, 1e-4);
 
     EXPECT_TRUE(converged);
-    EXPECT_NEAR(value.real(), expected.real(), 2e-4);
-    EXPECT_NEAR(value.imag(), expected.imag(), 2e-4);
+    EXPECT_NEAR(value.real(), expected.real(), 1e-4);
+    EXPECT_NEAR(value.imag(), expected.imag(), 1e-4);
 }
 
 TEST(AdaptiveIntegrationTriangle2Test, complex_exp_mixed_quad_3x7) {
