@@ -2,6 +2,27 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.1.1](https://github.com/vnebelunka/quadints/compare/67e46c1476f26cfd50962a7e9cbce2f111fff11d..v0.1.1) - 2026-12-06
+#### Bug Fixes
+- (**adaptive**) use strict max_level bound in 2d integrators - ([b520feb](https://github.com/vnebelunka/quadints/commit/b520febdbe97c000029a0c67c37f23a94d97890f)) - Mass Ilya
+- (**common**) use abs instead of norm in magnitude - ([ed52883](https://github.com/vnebelunka/quadints/commit/ed528834cd0bb31ce78af5d53129da1c7f42ecb0)) - Mass Ilya
+- (**integrate**) validate runtime quadrature buffer size - ([3e29076](https://github.com/vnebelunka/quadints/commit/3e29076698d30ae1b4081de9ab6b5636b552f914)) - Mass Ilya
+#### Tests
+- (**adaptive**) split 2d adaptive tests into exact, convergence and mixed suites - ([2c5843e](https://github.com/vnebelunka/quadints/commit/2c5843ed791aeb9ba8ad9a25c8f12e9d1cb1b44e)) - Mass Ilya
+- (**adaptive**) update 1d convergence fixtures - ([67846a8](https://github.com/vnebelunka/quadints/commit/67846a85c3f7c21c1069f5783d91a10c0a2ffd88)) - Mass Ilya
+- (**adaptive**) add exactness and convergence tests - ([4804515](https://github.com/vnebelunka/quadints/commit/4804515f9960e4a4a595fec885bd4d56135399fa)) - Mass Ilya
+- (**cmake**) split test tree into labelled suites - ([ca19ae1](https://github.com/vnebelunka/quadints/commit/ca19ae180f88a3a285bf5265cbe37ee921201c80)) - Mass Ilya
+- (**fix**) fix debug/release mode different paths for small buf - ([799a582](https://github.com/vnebelunka/quadints/commit/799a582bc737c38b24f7c3cbec8c782fd0943a69)) - Mass Ilya
+- (**fix**) add collect_alligned to test set - ([e3c2e56](https://github.com/vnebelunka/quadints/commit/e3c2e56f767b7d455d7e1f174d6f0d3fb20e899e)) - Mass Ilya
+- (**simd**) split aligned batch tests into 1d and 2d - ([c5ac4bd](https://github.com/vnebelunka/quadints/commit/c5ac4bdab256cbfbd1d02160b16c0bd34d42165d)) - Mass Ilya
+#### Build system
+- (**cmake**) fix lto_flag - ([67e46c1](https://github.com/vnebelunka/quadints/commit/67e46c1476f26cfd50962a7e9cbce2f111fff11d)) - Mass Ilya
+#### Miscellaneous Chores
+- (**gitignore**) ignore Zed editor files - ([b2d6323](https://github.com/vnebelunka/quadints/commit/b2d6323d838a8fb9d2da6e067835933f56d9eac8)) - Mass Ilya
+- (**test**) add clang-tidy configuration - ([2060a36](https://github.com/vnebelunka/quadints/commit/2060a367d5a527767025f540cb6422afa230e480)) - Mass Ilya
+
+- - -
+
 ## [v0.1.0](https://github.com/vnebelunka/quadints/compare/ef21eba33df25d0b04f093a639f64b4a725bebdb..v0.1.0) - 2026-12-02
 #### Features
 - (**adadptive**) add callback function for adaptive integration - ([258c0b8](https://github.com/vnebelunka/quadints/commit/258c0b809dabe537809bd04b21d4faa57e275e47)) - Mass Ilya
