@@ -11,6 +11,7 @@
 #include "test_utility.hpp"
 
 using namespace quadints::common;
+using namespace quadints::testing;
 
 struct cos10 {
     double w = 10.0;

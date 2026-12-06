@@ -7,6 +7,7 @@
 #include "quadints/quadratures/quads_triangle.hpp"
 #include "test_utility.hpp"
 using namespace quadints;
+using namespace quadints::testing;
 
 // ----- 1-point (midpoint) rule -----
 

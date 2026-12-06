@@ -4,6 +4,8 @@
 #include <array>
 #include <cmath>
 
+namespace quadints::testing {
+
 struct point2d {
     std::array<double, 2> coords;
     auto operator+(const point2d& other) const -> point2d {
@@ -47,4 +49,5 @@ struct Triangle {
     [[nodiscard]] constexpr auto vertices() const -> const std::array<point2d, 3>& { return _vertices; }
 };
 
+}  // namespace quadints::testing
 #endif  // TEST_UTILITY_HPP
