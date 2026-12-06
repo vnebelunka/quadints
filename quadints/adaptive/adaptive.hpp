@@ -187,7 +187,7 @@ class AdaptiveIntegrator2d {
         using rt = return_type_2d<Func, DomainX, DomainY>;
         rt cur_integral = integrate_over_level(f, cellx, celly, start_level);
         rt prev_integral{};
-        for (size_t curlevel = start_level + 1; curlevel <= max_level; ++curlevel) {
+        for (size_t curlevel = start_level + 1; curlevel < max_level; ++curlevel) {
             prev_integral = cur_integral;
             cur_integral = integrate_over_level(f, cellx, celly, curlevel);
             if (criterion(CurrentIntegral(cur_integral), PreviousIntegral(prev_integral)) == StopCriterionType::STOP) {
@@ -206,7 +206,7 @@ class AdaptiveIntegrator2d {
         rt prev_integral{};
         bool stopped_early = false;
         size_t curlevel = 0;
-        for (curlevel = start_level + 1; curlevel <= max_level; ++curlevel) {
+        for (curlevel = start_level + 1; curlevel < max_level; ++curlevel) {
             prev_integral = cur_integral;
             cur_integral = integrate_over_level(f, cellx, celly, curlevel);
             if (criterion(CurrentIntegral(cur_integral), PreviousIntegral(prev_integral)) == StopCriterionType::STOP) {

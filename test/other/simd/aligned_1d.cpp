@@ -1,18 +1,19 @@
-
 #include <gtest/gtest.h>
 
 #include <array>
-#include <vector>
+#include <cmath>
+#include <cstddef>
 
 #include "quadints/common/aligned_array.hpp"
-#include "quadints/integrate/integrate_collect.hpp"
-#include "quadints/quadratures/collected_quadrature.hpp"
-#include "quadints/quadratures/quads_triangle.hpp"
+#include "quadints/common/common.hpp"
 #include "test_utility.hpp"
 
 using namespace quadints::common;
+using namespace quadints::testing;
 
-struct cos10 {
+namespace {
+
+struct cos10_aligned {
     double w = 10.0;
 
     double operator()(const point2d& point) const { return std::cos(w * (point.coords[0] + point.coords[1])); }
@@ -44,31 +45,41 @@ struct cos10_unaligned {
     }
 };
 
+}  // namespace
+
 using namespace quadints;
 
-using bar_type = barycentric_triangle<double>;
 using point_type = point2d;
 
 constexpr auto alignment = vectorization_alignment<double>;
 
 TEST(BatchAlignTest, DetectsAlignedBatchFunction) {
-    EXPECT_TRUE((has_aligned_batch_func<cos10, point_type, 4, alignment>));
-    EXPECT_TRUE((has_aligned_batch_func<cos10, point_type, 8, alignment>));
-    EXPECT_TRUE((has_aligned_batch_func<cos10, point_type, 16, alignment>));
+    EXPECT_TRUE((has_aligned_batch_func<cos10_aligned, point_type, 4, alignment>));
+    EXPECT_TRUE((has_aligned_batch_func<cos10_aligned, point_type, 8, alignment>));
+    EXPECT_TRUE((has_aligned_batch_func<cos10_aligned, point_type, 16, alignment>));
 }
 
-TEST(BatchAlignTest, RejectsScalarOnlyFunction) {
+TEST(BatchAlignTest, DetectsBatchFunction) {
+    EXPECT_TRUE((has_batch_func<cos10_unaligned, point_type, 4>));
+    EXPECT_TRUE((has_batch_func<cos10_unaligned, point_type, 8>));
+    EXPECT_TRUE((has_batch_func<cos10_unaligned, point_type, 16>));
+}
+
+TEST(BatchAlignTest, RejectsUnalignedWhenNeeded) {
+    EXPECT_FALSE((has_batch_func<cos10_scalar, point_type, 4>));
+    // For now aligned and unaligned versions dont intersect, cause batch_func requires std::array as return.
+    // It may change when we'll introduce our common containers to lib and their return types;
+    EXPECT_FALSE((quadints::has_batch_func<cos10_aligned, point_type, 4>));
+}
+
+TEST(BatchAlignTest, RejectsAlignedWhenNeeded) {
     EXPECT_FALSE((has_aligned_batch_func<cos10_scalar, point_type, 4, alignment>));
-}
-
-TEST(BatchAlignTest, RejectsUnalignedBatchFunction) {
     EXPECT_FALSE((has_aligned_batch_func<cos10_unaligned, point_type, 4, alignment>));
 }
 
 template <std::size_t N>
 void check_batch_results() {
-    cos10 f{10.0};
-
+    cos10_aligned f{10.0};
     std::array<point_type, N> points{};
 
     for (std::size_t i = 0; i < N; ++i) {

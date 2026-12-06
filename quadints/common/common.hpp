@@ -10,10 +10,11 @@ namespace quadints {
 template <typename T, typename scalar>
     requires has_magnitude<T, scalar>
 auto magnitude(T t) -> scalar {
-    if constexpr (has_norm<T, scalar>) {
-        return norm(t);
+    if constexpr (has_abs<T, scalar>) {
+        using std::abs;
+        return abs(t);
     } else {
-        return std::abs(t);
+        return norm(t);
     }
 }
 

@@ -6,7 +6,7 @@
 #include "test_utility.hpp"
 
 using namespace quadints;
-
+using namespace quadints::testing;
 using MidpointRule = SegmentQuadrature<double, 1>;
 using SquareMidpointRule = Quadrature_product<MidpointRule, MidpointRule>;
 

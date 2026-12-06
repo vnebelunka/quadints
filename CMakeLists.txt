@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 project(Quadints
-  VERSION 0.1.0
+  VERSION 0.1.1
   DESCRIPTION "Header-only numerical integration library"
   LANGUAGES CXX
 )
@@ -89,7 +89,7 @@ if(QUADINTS_INSTALL)
 
   write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/QuadintsConfigVersion.cmake"
-    VERSION 0.1.0${PROJECT_VERSION}
+    VERSION 0.1.1${PROJECT_VERSION}
     COMPATIBILITY SameMajorVersion
     ARCH_INDEPENDENT
   )
@@ -112,7 +112,7 @@ endif()
 if(QUADINTS_ENABLE_LTO)
   include(CheckIPOSupported)
   check_ipo_supported(RESULT lto_supported OUTPUT lto_error)
-  if (lto_supprted)
+  if (lto_supported)
     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
   endif()
 else()

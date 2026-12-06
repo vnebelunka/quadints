@@ -1,6 +1,7 @@
 #ifndef QUADINTS_INTEGRATE_COLLECT_HPP
 #define QUADINTS_INTEGRATE_COLLECT_HPP
 #include <functional>
+#include <stdexcept>
 #include <utility>
 
 #include "quadints/common/aligned_array.hpp"
@@ -76,6 +77,11 @@ constexpr auto integrate_collect(Func&& f, const Domain& cell, const RuntimeQuad
 template <typename Domain, typename Func, typename RuntimeQuadRule, typename BufferT,
           typename Scalar = decltype(Domain().mes())>
 constexpr auto integrate_collect(Func&& f, const Domain& cell, const RuntimeQuadRule& quad, BufferT& buff) {
+#ifndef NDEBUG
+    if (buff.size() < quad.points().size()) {
+        throw std::invalid_argument("buff.size() < quad.points().size()");
+    }
+#endif
     return integrate_collect(std::forward<Func>(f), cell, quad.points(), quad.weights(), buff);
 }
 
