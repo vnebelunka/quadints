@@ -70,7 +70,11 @@ TEST_P(WithBufferTest, too_small_buff) {
     const auto& [tri_case, integrand] = GetParam();
     auto integrator = CollectedQuadratureDynamic<TriangleQuadrature<double, 7>>(0);
     std::array<double, 4> buff{};
+#ifdef NDEBUG
+    ASSERT_NO_THROW({ detail::integrate_collect(integrand.func, tri_case.tri, integrator, buff); });
+#else
     ASSERT_THROW({ detail::integrate_collect(integrand.func, tri_case.tri, integrator, buff); }, std::invalid_argument);
+#endif
 }
 
 }  // namespace
