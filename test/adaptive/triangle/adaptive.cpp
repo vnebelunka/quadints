@@ -116,7 +116,7 @@ TEST(AdaptiveIntegrationTriangle2Test, complex_square) {
     {
         using quad = TriangleQuadrature<double, 1>;
         auto integrator =
-            make_adaptive_integrator2d<quad, quad, Triangle, Triangle>(DefaultCriterion(Atol(0.), Rtol(1e-4)), 10, 0);
+            make_adaptive_integrator2d<quad, quad, Triangle, Triangle>(DefaultCriterion(Atol(0.), Rtol(1e-2)), 10, 0);
         auto tri_unit1 = Triangle{point2d{0.0, 0.0}, point2d{1.0, 0.0}, point2d{0.0, 1.0}};
         auto result3 = integrator.integrate(func, tri_unit1, tri_unit1);
         EXPECT_NEAR(result3.real(), expected.real(), 2e-4);
