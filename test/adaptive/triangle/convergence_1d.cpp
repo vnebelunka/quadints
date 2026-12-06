@@ -16,6 +16,7 @@ namespace {
 
 constexpr double kToleranceFactor = 10.0;
 
+// Testing on polynomials on which quadrature is not exact.
 template <typename QuadratureT>
 struct AdaptiveConvergenceTest : ::testing::TestWithParam<TriangleIntegrandParam> {
     void RunCheck() {
@@ -42,18 +43,16 @@ TEST_P(AdaptiveConvergence1Test, Converges) { RunCheck(); }
 TEST_P(AdaptiveConvergence3Test, Converges) { RunCheck(); }
 TEST_P(AdaptiveConvergence7Test, Converges) { RunCheck(); }
 
-const Triangle kUnitTriangle{point2d{0.0, 0.0}, point2d{1.0, 0.0}, point2d{0.0, 1.0}};
-
-const std::complex<double> kComplexExpExpected{std::cos(1.0) + std::sin(1.0) - 1.0, std::sin(1.0) - std::cos(1.0)};
-
+// exp(i x + i y) as an example of a non-polynomial function.
 auto ComplexExp(point2d p) -> std::complex<double> {
     return std::exp(std::complex<double>(0.0, 1.0) * (p.coords[0] + p.coords[1]));
 }
 
 template <typename Rule>
 void RunComplexExpCheck(double rtol) {
+    const Triangle kUnitTriangle{point2d{0.0, 0.0}, point2d{1.0, 0.0}, point2d{0.0, 1.0}};
     [[maybe_unused]] const auto [value, depth, converged] = IntegrateWithDepth<Rule>(ComplexExp, kUnitTriangle, rtol);
-
+    const std::complex<double> kComplexExpExpected{std::cos(1.0) + std::sin(1.0) - 1.0, std::sin(1.0) - std::cos(1.0)};
     EXPECT_TRUE(converged);
     EXPECT_LE(std::abs(value - kComplexExpExpected), kToleranceFactor * rtol * std::abs(kComplexExpExpected));
 }
