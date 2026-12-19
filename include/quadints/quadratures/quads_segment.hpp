@@ -42,6 +42,32 @@ constexpr auto to_domain(const segment_t& s, const std::array<barycentric_segmen
     return result;
 }
 
+template <size_t N_points, typename segment_t, typename Scalar = typename segment_t::point_type>
+    requires has_soa_traits<typename segment_t::point_type> && requires(const segment_t& s) {
+        typename segment_t::point_type;
+        { s.start() } -> std::convertible_to<typename segment_t::point_type>;
+        { s.end() } -> std::convertible_to<typename segment_t::point_type>;
+        { s.end() - s.start() } -> std::convertible_to<typename segment_t::point_type>;
+    }
+constexpr auto to_domain_soa(const segment_t& s, const std::array<barycentric_segment<Scalar>, N_points>& coords)
+    -> SoApoints<typename segment_t::point_type, N_points> {
+    using Point = typename segment_t::point_type;
+    using SoA = SoApoints<Point, N_points>;
+
+    const auto start = s.start();
+    const auto len = s.end() - s.start();
+
+    SoA result{};
+    for (std::size_t component = 0; component < SoA::dim; ++component) {
+        const auto start_c = soa_traits<Point>::get(start, component);
+        const auto len_c = soa_traits<Point>::get(len, component);
+        for (std::size_t i = 0; i < N_points; ++i) {
+            result.coord(component)[i] = start_c + (len_c * coords[i].coords[0]);
+        }
+    }
+    return result;
+}
+
 template <typename Scalar>
 struct SegmentQuadrature<Scalar, 1> {
     using point_type = barycentric_segment<Scalar>;
