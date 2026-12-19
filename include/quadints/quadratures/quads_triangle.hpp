@@ -57,6 +57,32 @@ constexpr auto to_domain(const triangle_t& t, const std::array<barycentric_trian
     return result;
 }
 
+template <std::size_t N_POINTS, typename triangle_t, typename Scalar = typename triangle_t::point_type>
+    requires triangle<triangle_t, Scalar> && has_soa_traits<typename triangle_t::point_type>
+constexpr auto to_domain_soa(const triangle_t& t, const std::array<barycentric_triangle<Scalar>, N_POINTS>& coords)
+    -> SoApoints<typename triangle_t::point_type, N_POINTS> {
+    using Point = typename triangle_t::point_type;
+    using SoA = SoApoints<Point, N_POINTS>;
+
+    const auto& vertices = t.vertices();
+    const auto& A = vertices[0];
+    const auto& B = vertices[1];
+    const auto& C = vertices[2];
+    const auto CA = A + (C * static_cast<Scalar>(-1));
+    const auto CB = B + (C * static_cast<Scalar>(-1));
+
+    SoA result{};
+    for (std::size_t component = 0; component < SoA::dim; ++component) {
+        const auto c = soa_traits<Point>::get(C, component);
+        const auto ca = soa_traits<Point>::get(CA, component);
+        const auto cb = soa_traits<Point>::get(CB, component);
+        for (std::size_t i = 0; i < N_POINTS; ++i) {
+            result.coord(component)[i] = c + (ca * coords[i].x()) + (cb * coords[i].y());
+        }
+    }
+    return result;
+}
+
 template <typename triangle_t, typename Scalar>
 constexpr auto to_domain(const triangle_t& t, const std::vector<barycentric_triangle<Scalar>>& coords) {
     const auto& vertices = t.vertices();

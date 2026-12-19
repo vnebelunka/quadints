@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 project(Quadints
-  VERSION 0.1.1
+  VERSION 0.2.0
   DESCRIPTION "Header-only numerical integration library"
   LANGUAGES CXX
 )
@@ -17,6 +17,7 @@ add_library(Quadints::quadints ALIAS quadints)
 option(QUADINTS_ENABLE_LTO "Enable LTO in Release builds" ON)
 option(QUADINTS_BUILD_TESTS "Build unit tests" ${PROJECT_IS_TOP_LEVEL})
 option(QUADINTS_BUILD_BENCHMARKS "Build benchmarks" OFF)
+option(QUADINTS_BUILD_EXAMPLES "Build examples" ${PROJECT_IS_TOP_LEVEL})
 option(QUADINTS_ENABLE_AVX512 "Enable AVX-512 if supported" ON)
 option(QUADINTS_INSTALL "Generate install target" ${PROJECT_IS_TOP_LEVEL})
 
@@ -84,7 +85,7 @@ if(QUADINTS_INSTALL)
 
   write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/QuadintsConfigVersion.cmake"
-    VERSION 0.1.1${PROJECT_VERSION}
+    VERSION 0.2.0${PROJECT_VERSION}
     COMPATIBILITY SameMajorVersion
     ARCH_INDEPENDENT
   )
@@ -129,4 +130,9 @@ endif()
 # benches
 if(QUADINTS_BUILD_BENCHMARKS)
   add_subdirectory(benchmarks)
+endif()
+
+# examples
+if(QUADINTS_BUILD_EXAMPLES)
+  add_subdirectory(examples)
 endif()

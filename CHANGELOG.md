@@ -2,6 +2,26 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.2.0](https://github.com/vnebelunka/quadints/compare/1c5d887973fa14a9e28a5eda0eafd68e69f68f82..v0.2.0) - 2026-12-19
+#### Features
+- (**SoA**) add SoA interface for 2d integrate_collect - ([4fb6a3d](https://github.com/vnebelunka/quadints/commit/4fb6a3d13e1e0710f9567e80605f46fc68b31546)) - Mass Ilya
+- (**SoA**) add SoA interface for 1d integrator (static) - ([83ea3a5](https://github.com/vnebelunka/quadints/commit/83ea3a53d784adaca29e692d97e7308b22d16196)) - Mass Ilya
+- (**SoA**) impliment to_domain_SoA for triangle/segment bar coords - ([42652ab](https://github.com/vnebelunka/quadints/commit/42652abc30575139d9033cced1ffeccedfec5c32)) - Mass Ilya
+- (**SoA**) add to_domain_SoA interface - ([df85031](https://github.com/vnebelunka/quadints/commit/df8503156535fc2d536a40a67b13ff8c4f2a7ad4)) - Mass Ilya
+- (**SoA**) add SoA points: trait, concept and interface - ([4021e79](https://github.com/vnebelunka/quadints/commit/4021e7963da568e90f8ed1d7669755dab817901a)) - Mass Ilya
+#### Tests
+- (**SoA**) add 2d Tests for integrate collect - ([d6fad08](https://github.com/vnebelunka/quadints/commit/d6fad0853a39d19f82aaf22f973a1846b52b6ed4)) - Mass Ilya
+- (**SoA**) add tests for 1d integrator with SoA interface - ([965d905](https://github.com/vnebelunka/quadints/commit/965d9059c35feb05e33a8a4aa1f1b9ba2a087e74)) - Mass Ilya
+- (**SoA**) test to_domain_SoA - ([530c2bf](https://github.com/vnebelunka/quadints/commit/530c2bfcfffc180538e6eb6e5af961963bcc0dea)) - Mass Ilya
+- (**SoA**) add tests for SoA interface - ([2dae036](https://github.com/vnebelunka/quadints/commit/2dae0368915e737b0977822d3066ffe4449dd4f2)) - Mass Ilya
+- (**examples**) add soa examples - ([d9ddf51](https://github.com/vnebelunka/quadints/commit/d9ddf518e84f7f27dfdce2b85d7834f60655aa2d)) - Mass Ilya
+- (**fix**) fix EXPECT tol for mixed quad - ([01f10b1](https://github.com/vnebelunka/quadints/commit/01f10b1e242b61615584629615354d4b85aecb0b)) - Mass Ilya
+- (**fix**) up Rtol for mixed quad for possible stack overflow on Windows - ([1c5d887](https://github.com/vnebelunka/quadints/commit/1c5d887973fa14a9e28a5eda0eafd68e69f68f82)) - Mass Ilya
+#### Style
+- move headers to /include/quadints instead of quadints - ([d5f16fa](https://github.com/vnebelunka/quadints/commit/d5f16fa2d5604575fd0d490760b0d7fa8e31ce85)) - Mass Ilya
+
+- - -
+
 ## [v0.1.1](https://github.com/vnebelunka/quadints/compare/67e46c1476f26cfd50962a7e9cbce2f111fff11d..v0.1.1) - 2026-12-06
 #### Bug Fixes
 - (**adaptive**) use strict max_level bound in 2d integrators - ([b520feb](https://github.com/vnebelunka/quadints/commit/b520febdbe97c000029a0c67c37f23a94d97890f)) - Mass Ilya

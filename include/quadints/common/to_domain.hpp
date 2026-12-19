@@ -6,10 +6,22 @@
 #include <cstdlib>
 #include <vector>
 
+#include "quadints/common/soa_points.hpp"
+
 namespace quadints {
 template <std::size_t N, typename Domain, typename RefPoint>
 auto to_domain(const Domain& cell, const std::array<RefPoint, N>& ref_pts)
     -> std::enable_if_t<false, std::array<typename Domain::point_type, N>>;
+
+template <std::size_t N, typename Domain, typename RefPoint>
+auto to_domain_soa(const Domain& cell, const std::array<RefPoint, N>& ref_pts)
+    -> std::enable_if_t<false, SoApoints<typename Domain::point_type, N>>;
+
+template <typename Domain, typename RefPoint, typename DomainPoint, std::size_t N>
+concept has_batch_to_domain_soa =
+    has_soa_traits<DomainPoint> && requires(const Domain& cell, const std::array<RefPoint, N>& ref_pts) {
+        { to_domain_soa<N>(cell, ref_pts) } -> std::convertible_to<SoApoints<DomainPoint, N>>;
+    };
 
 template <typename Domain, typename RefPoint, typename DomainPoint, std::size_t N>
 concept has_batch_to_domain = requires(const Domain& cell, const std::array<RefPoint, N>& ref_pts) {

@@ -5,6 +5,7 @@
 #include <type_traits>
 
 #include "aligned_array.hpp"
+#include "quadints/common/soa_points.hpp"
 #include "quadints/concepts.hpp"
 namespace quadints {
 template <typename T, typename scalar>
@@ -28,10 +29,20 @@ concept has_batch_func = requires(Func&& f, const std::array<DomainPoint, N>& pt
     { f(pts) } -> std::convertible_to<std::array<std::invoke_result_t<Func, DomainPoint>, N>>;
 };
 
+template <typename Func, typename DomainPoint, std::size_t N>
+concept has_soa_batch_func = has_soa_traits<DomainPoint> && requires(Func&& f, const SoApoints<DomainPoint, N>& pts) {
+    { f(pts) } -> std::convertible_to<std::array<std::invoke_result_t<Func, DomainPoint>, N>>;
+};
+
 template <typename Func, typename DomainPoint, std::size_t N, size_t Alignment>
 concept has_aligned_batch_func =
     std::invocable<Func&, const std::array<DomainPoint, N>&> &&
     common::is_aligned_array<std::invoke_result_t<Func&, const std::array<DomainPoint, N>&>, N, Alignment>;
+
+template <typename Func, typename DomainPoint, std::size_t N, std::size_t Alignment>
+concept has_aligned_soa_batch_func =
+    has_soa_traits<DomainPoint> && std::invocable<Func&, const SoApoints<DomainPoint, N>&> &&
+    common::is_aligned_array<std::invoke_result_t<Func&, const SoApoints<DomainPoint, N>&>, N, Alignment>;
 
 template <typename Func, typename DomainPointX, typename DomainPointY, std::size_t N, std::size_t M>
 concept has_batch_func2 =
@@ -46,6 +57,24 @@ concept has_aligned_batch_func_2d =
     std::invocable<Func&, const std::array<DomainPointX, N>&, const std::array<DomainPointY, M>&> &&
     common::is_aligned_array<
         std::invoke_result_t<Func&, const std::array<DomainPointX, N>&, const std::array<DomainPointY, M>&>, N * M,
+        Alignment>;
+
+template <typename Func, typename DomainPointX, typename DomainPointY, std::size_t N, std::size_t M>
+concept has_soa_batch_func2 =
+    has_soa_traits<DomainPointX> && has_soa_traits<DomainPointY> &&
+    requires(Func&& f, const SoApoints<DomainPointX, N>& ptsX, const SoApoints<DomainPointY, M>& ptsY) {
+        {
+            f(ptsX, ptsY)
+        } -> std::convertible_to<std::array<std::invoke_result_t<Func, DomainPointX, DomainPointY>, N * M>>;
+    };
+
+template <typename Func, typename DomainPointX, typename DomainPointY, std::size_t N, std::size_t M,
+          std::size_t Alignment>
+concept has_aligned_soa_batch_func_2d =
+    has_soa_traits<DomainPointX> && has_soa_traits<DomainPointY> &&
+    std::invocable<Func&, const SoApoints<DomainPointX, N>&, const SoApoints<DomainPointY, M>&> &&
+    common::is_aligned_array<
+        std::invoke_result_t<Func&, const SoApoints<DomainPointX, N>&, const SoApoints<DomainPointY, M>&>, N * M,
         Alignment>;
 
 }  // namespace quadints
