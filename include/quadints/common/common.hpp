@@ -59,6 +59,24 @@ concept has_aligned_batch_func_2d =
         std::invoke_result_t<Func&, const std::array<DomainPointX, N>&, const std::array<DomainPointY, M>&>, N * M,
         Alignment>;
 
+template <typename Func, typename DomainPointX, typename DomainPointY, std::size_t N, std::size_t M>
+concept has_soa_batch_func2 =
+    has_soa_traits<DomainPointX> && has_soa_traits<DomainPointY> &&
+    requires(Func&& f, const SoApoints<DomainPointX, N>& ptsX, const SoApoints<DomainPointY, M>& ptsY) {
+        {
+            f(ptsX, ptsY)
+        } -> std::convertible_to<std::array<std::invoke_result_t<Func, DomainPointX, DomainPointY>, N * M>>;
+    };
+
+template <typename Func, typename DomainPointX, typename DomainPointY, std::size_t N, std::size_t M,
+          std::size_t Alignment>
+concept has_aligned_soa_batch_func_2d =
+    has_soa_traits<DomainPointX> && has_soa_traits<DomainPointY> &&
+    std::invocable<Func&, const SoApoints<DomainPointX, N>&, const SoApoints<DomainPointY, M>&> &&
+    common::is_aligned_array<
+        std::invoke_result_t<Func&, const SoApoints<DomainPointX, N>&, const SoApoints<DomainPointY, M>&>, N * M,
+        Alignment>;
+
 }  // namespace quadints
 
 #endif  // QUADINTS_COMMON_HPP
