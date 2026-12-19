@@ -15,25 +15,45 @@ template <typename QuadRule, typename Domain, typename Func, typename Scalar = s
     requires quadrature_rule<QuadRule, Domain, Scalar> && integrable_over_domain<Func, Domain, Scalar>
 constexpr auto integrate_collect(Func&& f, const Domain& cell) -> return_type<Func, Domain> {
     using return_type = return_type<Func, Domain>;
-    return_type res{};
-    std::array<return_type, QuadRule::n_points> func_arr{};
-    auto domain_points = get_domain_points<QuadRule>(cell);
+    constexpr std::size_t n_points = QuadRule::n_points;
+    using point_type = typename Domain::point_type;
+
+    constexpr bool has_domain_soa =
+        has_batch_to_domain_soa<Domain, typename QuadRule::point_type, point_type, n_points>;
+
 #if defined(__AVX512F__) || defined(HAS_AVX512)
-    if constexpr (has_aligned_batch_func<Func, typename Domain::point_type, QuadRule::n_points,
-                                         common::simd_alignment>) {
-        auto func_arr = std::invoke(f, domain_points);
-        return linalg::dot_product(func_arr, QuadRule::weights) * cell.mes();
-    }
+    constexpr bool use_aligned_soa =
+        has_domain_soa && has_aligned_soa_batch_func<Func, point_type, n_points, common::simd_alignment>;
+#else
+    constexpr bool use_aligned_soa = false;
 #endif
-    if constexpr (has_batch_func<Func, typename Domain::point_type, QuadRule::n_points>) {
-        func_arr = std::invoke(f, domain_points);
+
+    constexpr bool use_soa = has_domain_soa && has_soa_batch_func<Func, point_type, n_points>;
+
+    if constexpr (use_aligned_soa || use_soa) {
+        auto domain_points = to_domain_soa<n_points>(cell, QuadRule::points);
+        auto func_arr = std::invoke(f, domain_points);  // std::array or aligned_array;
+        return linalg::dot_product(func_arr, QuadRule::weights) * cell.mes();
     } else {
-        for (size_t i = 0; i < QuadRule::n_points; ++i) {
-            func_arr[i] = std::invoke(f, domain_points[i]);
+        return_type res{};
+        std::array<return_type, n_points> func_arr{};
+        auto domain_points = get_domain_points<QuadRule>(cell);
+#if defined(__AVX512F__) || defined(HAS_AVX512)
+        if constexpr (has_aligned_batch_func<Func, point_type, n_points, common::simd_alignment>) {
+            auto func_arr = std::invoke(f, domain_points);
+            return linalg::dot_product(func_arr, QuadRule::weights) * cell.mes();
         }
+#endif
+        if constexpr (has_batch_func<Func, point_type, n_points>) {
+            func_arr = std::invoke(f, domain_points);
+        } else {
+            for (size_t i = 0; i < n_points; ++i) {
+                func_arr[i] = std::invoke(f, domain_points[i]);
+            }
+        }
+        res = linalg::dot_product(func_arr, QuadRule::weights);
+        return res * cell.mes();
     }
-    res = linalg::dot_product(func_arr, QuadRule::weights);
-    return res * cell.mes();
 }
 
 template <typename Domain, typename Func, typename QuadRulePointType, typename Scalar>
