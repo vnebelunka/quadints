@@ -31,11 +31,6 @@ endif()
 #
 
 # build lib
-target_include_directories(quadints INTERFACE
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-)
 target_compile_features(quadints INTERFACE cxx_std_20)
 
 # versioning
@@ -53,7 +48,7 @@ configure_file(
 )
 
 target_include_directories(quadints INTERFACE
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
   $<INSTALL_INTERFACE:include>
 )
@@ -77,7 +72,7 @@ if(QUADINTS_INSTALL)
   )
   #install headers
   install(
-      DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/quadints"
+      DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/quadints"
       DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
       FILES_MATCHING PATTERN "*.hpp"
     )

@@ -47,8 +47,8 @@ concept StopCriterion = requires(T t, CurrentIntegral<Scalar> cur, PreviousInteg
 struct NonAdaptiveCriterion {
     NonAdaptiveCriterion() = default;
     template <typename Scalar>
-    auto operator()(CurrentIntegral<Scalar> /*unused*/,
-                    PreviousIntegral<Scalar> /*unused*/) const -> StopCriterionType {
+    auto operator()(CurrentIntegral<Scalar> /*unused*/, PreviousIntegral<Scalar> /*unused*/) const
+        -> StopCriterionType {
         return StopCriterionType::STOP;
     }
 };
@@ -61,8 +61,8 @@ struct DefaultCriterion {
     DefaultCriterion(Atol<Scalar> atol, Rtol<Scalar> rtol) : atol(atol), rtol(rtol) {}
 
     template <typename ReturnType>
-    auto operator()(CurrentIntegral<ReturnType> current,
-                    PreviousIntegral<ReturnType> previous) const -> StopCriterionType {
+    auto operator()(CurrentIntegral<ReturnType> current, PreviousIntegral<ReturnType> previous) const
+        -> StopCriterionType {
         auto error =
             magnitude<ReturnType, Scalar>(static_cast<ReturnType>(current) - static_cast<ReturnType>(previous));
         return error < atol + (rtol * magnitude<ReturnType, Scalar>(static_cast<ReturnType>(current)))
