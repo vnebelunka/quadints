@@ -17,6 +17,17 @@ template <std::size_t N, typename Domain, typename RefPoint>
 auto to_domain_soa(const Domain& cell, const std::array<RefPoint, N>& ref_pts)
     -> std::enable_if_t<false, SoApoints<typename Domain::point_type, N>>;
 
+namespace detail {
+template <typename Domain, typename RefPoint>
+constexpr auto to_domain_point(const Domain& cell, const RefPoint& ref_point) -> typename Domain::point_type {
+    if constexpr (requires { ref_point.to_domain(cell); }) {
+        return ref_point.to_domain(cell);
+    } else {
+        return to_domain<1>(cell, std::array<RefPoint, 1>{ref_point})[0];
+    }
+}
+}  // namespace detail
+
 template <typename Domain, typename RefPoint, typename DomainPoint, std::size_t N>
 concept has_batch_to_domain_soa =
     has_soa_traits<DomainPoint> && requires(const Domain& cell, const std::array<RefPoint, N>& ref_pts) {
@@ -41,7 +52,7 @@ auto get_domain_points(const Domain& cell) -> std::array<typename Domain::point_
         res = to_domain<QuadRule::n_points>(cell, QuadRule::points);
     } else {
         for (std::size_t i = 0; i < QuadRule::n_points; ++i) {
-            res[i] = QuadRule::points[i].to_domain(cell);
+            res[i] = detail::to_domain_point(cell, QuadRule::points[i]);
         }
     }
     return res;
@@ -54,7 +65,7 @@ auto get_domain_points(const Domain& cell, const std::vector<BarPointType>& poin
     } else {
         std::vector<typename Domain::point_type> res(points.size());
         for (std::size_t i = 0; i < points.size(); ++i) {
-            res[i] = points[i].to_domain(cell);
+            res[i] = detail::to_domain_point(cell, points[i]);
         }
         return res;
     }

@@ -21,12 +21,13 @@ TEST(split_triangle, depth0) {
         std::cerr << tqp[0].x() << " " << tqp[0].y() << '\n';
         std::cerr << tqp[1].x() << " " << tqp[1].y() << '\n';
         std::cerr << tqp[2].x() << " " << tqp[2].y() << '\n';
+        const auto domain_points = to_domain(tri, tqp);
         std::cerr << "domain:\n";
-        std::cerr << tqp[0].to_domain(tri).coords[0] << " " << tqp[0].to_domain(tri).coords[1] << '\n';
-        std::cerr << tqp[1].to_domain(tri).coords[0] << " " << tqp[1].to_domain(tri).coords[1] << '\n';
-        std::cerr << tqp[2].to_domain(tri).coords[0] << " " << tqp[2].to_domain(tri).coords[1] << '\n';
-        ASSERT_TRUE(tqp[0].to_domain(tri) == c);
-        ASSERT_TRUE(tqp[1].to_domain(tri) == a);
-        ASSERT_TRUE(tqp[2].to_domain(tri) == b);
+        std::cerr << domain_points[0].coords[0] << " " << domain_points[0].coords[1] << '\n';
+        std::cerr << domain_points[1].coords[0] << " " << domain_points[1].coords[1] << '\n';
+        std::cerr << domain_points[2].coords[0] << " " << domain_points[2].coords[1] << '\n';
+        ASSERT_TRUE(domain_points[0] == c);
+        ASSERT_TRUE(domain_points[1] == a);
+        ASSERT_TRUE(domain_points[2] == b);
     }
 }

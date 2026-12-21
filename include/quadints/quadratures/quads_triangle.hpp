@@ -2,9 +2,10 @@
 #define TRIANGLE_QUADS_HPP
 
 #include <array>
-#include <cassert>
-#include <cmath>
+#include <cstddef>
+#include <vector>
 
+#include "quadints/barycentric/barycentric_coords.hpp"
 #include "quadints/interface.hpp"
 
 namespace quadints {
@@ -14,32 +15,6 @@ concept triangle = requires(T t) {
     requires banach_vec<Scalar, typename T::point_type>;
     t.vertices();
     { t.vertices()[0], t.vertices()[1], t.vertices()[2] };
-};
-
-template <typename Scalar>
-struct barycentric_triangle {
-    std::array<Scalar, 2> coords;
-    constexpr barycentric_triangle(Scalar x, Scalar y) : coords{x, y} {}
-    constexpr barycentric_triangle(Scalar x, Scalar y, Scalar z) : coords{x, y} {
-        assert(std::abs(x + y + z - 1) < 1e-10);
-    }
-    constexpr barycentric_triangle() : coords{0, 0} {}
-
-    [[nodiscard]] constexpr auto x() const -> Scalar { return std::get<0>(coords); }
-    [[nodiscard]] constexpr auto y() const -> Scalar { return std::get<1>(coords); }
-    [[nodiscard]] constexpr auto z() const -> Scalar { return 1 - std::get<0>(coords) - std::get<1>(coords); }
-
-    template <typename triangle_t>
-        requires triangle<triangle_t, Scalar>
-    [[nodiscard]] constexpr auto to_domain(const triangle_t& t) const {
-        const auto& vertices = t.vertices();
-        const auto& A = vertices[0];
-        const auto& B = vertices[1];
-        const auto& C = vertices[2];
-        typename triangle_t::point_type D = (A * std::get<0>(coords)) + (B * std::get<1>(coords)) +
-                                            (C * (1 - std::get<0>(coords) - std::get<1>(coords)));
-        return D;
-    }
 };
 
 template <size_t N_POINTS, typename triangle_t, typename Scalar = typename triangle_t::point_type>
@@ -96,46 +71,6 @@ constexpr auto to_domain(const triangle_t& t, const std::vector<barycentric_tria
         result[i] = C + (CA * coords[i].x()) + (CB * coords[i].y());
     }
     return result;
-}
-
-template <typename Scalar>
-struct barycentric_direction {
-    std::array<Scalar, 2> dirs;
-    constexpr barycentric_direction(Scalar dx, Scalar dy) : dirs{dx, dy} {}
-    constexpr barycentric_direction(Scalar dx, Scalar dy, Scalar dz) : dirs{dx, dy} {
-        assert(std::abs(dx + dy + dz) < 1e-10);
-    }
-};
-
-template <typename Scalar>
-constexpr auto operator+(const barycentric_triangle<Scalar>& c, const barycentric_direction<Scalar>& d)
-    -> barycentric_triangle<Scalar> {
-    return {std::get<0>(c.coords) + std::get<0>(d.dirs), std::get<1>(c.coords) + std::get<1>(d.dirs)};
-}
-
-template <typename Scalar>
-constexpr auto operator+(const barycentric_direction<Scalar>& d, const barycentric_triangle<Scalar>& c)
-    -> barycentric_triangle<Scalar> {
-    return c + d;
-}
-
-template <typename Scalar>
-constexpr auto operator+=(barycentric_triangle<Scalar>& c, const barycentric_direction<Scalar>& d)
-    -> barycentric_triangle<Scalar>& {
-    std::get<0>(c.coords) += std::get<0>(d.dirs);
-    std::get<1>(c.coords) += std::get<1>(d.dirs);
-    return c;
-}
-
-template <typename Scalar>
-constexpr auto operator-(const barycentric_triangle<Scalar>& c, const barycentric_triangle<Scalar>& d)
-    -> barycentric_direction<Scalar> {
-    return {std::get<0>(c.coords) - std::get<0>(d.coords), std::get<1>(c.coords) - std::get<1>(d.coords)};
-}
-
-template <typename Scalar>
-constexpr auto operator*(const barycentric_direction<Scalar>& c, Scalar s) -> barycentric_direction<Scalar> {
-    return {std::get<0>(c.dirs) * s, std::get<1>(c.dirs) * s};
 }
 
 template <typename Scalar, unsigned int n_points>

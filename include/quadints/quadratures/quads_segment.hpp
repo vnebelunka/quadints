@@ -4,6 +4,7 @@
 #include <concepts>
 #include <numbers>
 
+#include "quadints/barycentric/barycentric_coords.hpp"
 #include "quadints/interface.hpp"
 
 namespace quadints {
@@ -19,17 +20,6 @@ concept segment = requires(T s) {
 template <typename Scalar, unsigned int n_points>
 struct SegmentQuadrature {
     static_assert(true);
-};
-
-template <typename Scalar>
-struct barycentric_segment {
-    using point_type = std::array<Scalar, 1>;
-    point_type coords;
-    template <typename segment_t>
-        requires segment<segment_t, Scalar>
-    constexpr auto to_domain(const segment_t& s) const {
-        return s.start() + ((s.end() - s.start()) * coords[0]);
-    }
 };
 
 template <size_t N_points, typename segment_t, typename Scalar>
