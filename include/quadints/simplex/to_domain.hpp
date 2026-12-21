@@ -33,7 +33,7 @@ concept barycentric_range =
     std::ranges::contiguous_range<R> && detail::is_barycentric_coords_v<std::ranges::range_value_t<R>>;
 template <typename Simplex, typename Coord>
 concept compatible_simplex =
-    detail::is_barycentric_coords_v<Coord> && simplex<Simplex, typename Coord::scalar_type, Coord::dim>;
+    detail::is_barycentric_coords_v<Coord> && is_simplex<Simplex, typename Coord::scalar_type, Coord::dim>;
 
 /**
  * Maps barycentric coordinates to points of a simplex domain.
@@ -95,7 +95,7 @@ constexpr auto to_domain(const Simplex& simplex, It first, Last last, Out out) -
  * @return Domain points corresponding to `coords`.
  */
 template <std::size_t N_POINTS, typename Simplex, typename Scalar, std::size_t Dim>
-    requires simplex<Simplex, Scalar, Dim>
+    requires is_simplex<Simplex, Scalar, Dim>
 constexpr auto to_domain(const Simplex& simplex, const std::array<barycentric_coords<Scalar, Dim>, N_POINTS>& coords)
     -> std::array<typename Simplex::point_type, N_POINTS> {
     std::array<typename Simplex::point_type, N_POINTS> result{};
@@ -111,7 +111,7 @@ constexpr auto to_domain(const Simplex& simplex, const std::array<barycentric_co
  * @return Domain points corresponding to `coords`.
  */
 template <typename Simplex, typename Scalar, std::size_t Dim>
-    requires simplex<Simplex, Scalar, Dim>
+    requires is_simplex<Simplex, Scalar, Dim>
 constexpr auto to_domain(const Simplex& simplex, const std::vector<barycentric_coords<Scalar, Dim>>& coords)
     -> std::vector<typename Simplex::point_type> {
     std::vector<typename Simplex::point_type> result(coords.size());
@@ -128,7 +128,7 @@ constexpr auto to_domain(const Simplex& simplex, const std::vector<barycentric_c
  * @return Structure-of-arrays domain points corresponding to `coords`.
  */
 template <std::size_t N_POINTS, typename Simplex, typename Scalar, std::size_t Dim>
-    requires simplex<Simplex, Scalar, Dim> && has_soa_traits<typename Simplex::point_type>
+    requires is_simplex<Simplex, Scalar, Dim> && has_soa_traits<typename Simplex::point_type>
 constexpr auto to_domain_soa(const Simplex& simplex,
                              const std::array<barycentric_coords<Scalar, Dim>, N_POINTS>& coords)
     -> SoApoints<typename Simplex::point_type, N_POINTS> {

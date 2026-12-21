@@ -51,9 +51,9 @@ struct Triangle {
 };
 
 // We need simplex for proper working of quadints::barycentric classes.
-static_assert(quadints::simplex<Triangle, double, 2>, "Triangle dont satisfy simplex concept");
+static_assert(quadints::is_simplex<Triangle, double, 2>, "Triangle dont satisfy simplex concept");
 // alias for same concept
-static_assert(quadints::triangle<Triangle, double>, "Triangle dont satisfy simplex concept");
+static_assert(quadints::is_triangle<Triangle, double>, "Triangle dont satisfy simplex concept");
 
 }  // namespace example
 

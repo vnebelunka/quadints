@@ -20,8 +20,8 @@ using quadints::testing::point2d;
 using quadints::testing::Segment;
 using quadints::testing::Triangle;
 
-static_assert(quadints::segment<Segment, double>);
-static_assert(quadints::triangle<Triangle, double>);
+static_assert(quadints::is_segment<Segment, double>);
+static_assert(quadints::is_triangle<Triangle, double>);
 
 struct NoTraitsPoint {
     double x;

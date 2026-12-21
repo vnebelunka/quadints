@@ -32,7 +32,7 @@ concept has_simplex_vertices = requires { typename std::tuple_size<simplex_verti
  * @tparam Dim Dimension of the simplex.
  */
 template <typename T, typename Scalar, std::size_t Dim>
-concept simplex = requires(const T& t) {
+concept is_simplex = requires(const T& t) {
     typename T::point_type;
     requires banach_vec<Scalar, typename T::point_type>;
     { t.vertices() } -> std::ranges::random_access_range;
@@ -41,10 +41,10 @@ concept simplex = requires(const T& t) {
 };
 
 template <typename T, typename Scalar>
-concept segment = simplex<T, Scalar, 1>;
+concept is_segment = is_simplex<T, Scalar, 1>;
 
 template <typename T, typename Scalar>
-concept triangle = simplex<T, Scalar, 2>;
+concept is_triangle = is_simplex<T, Scalar, 2>;
 
 }  // namespace quadints
 
