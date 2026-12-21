@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "quadints/common/soa_points.hpp"
+#include "quadints/simplex/simplex.hpp"
 
 namespace example {
 
@@ -48,6 +49,11 @@ struct Triangle {
         return 0.5 * (cross < 0.0 ? -cross : cross);
     }
 };
+
+// We need simplex for proper working of quadints::barycentric classes.
+static_assert(quadints::simplex<Triangle, double, 2>, "Triangle dont satisfy simplex concept");
+// alias for same concept
+static_assert(quadints::triangle<Triangle, double>, "Triangle dont satisfy simplex concept");
 
 }  // namespace example
 
