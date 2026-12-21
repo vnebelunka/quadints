@@ -7,21 +7,12 @@
 
 #include "quadints/interface.hpp"
 #include "quadints/quadratures/quads_segment.hpp"
+#include "test_utility.hpp"
 
 using namespace quadints;
+using quadints::testing::Segment;
 
 namespace {
-
-// -------------------------------------------------------------------
-// Segment structure for 1D
-// -------------------------------------------------------------------
-struct Segment {
-    using point_type = double;
-    double _start;
-    double _end;
-    [[nodiscard]] constexpr auto mes() const -> double { return _end - _start; }
-    [[nodiscard]] constexpr auto vertices() const -> std::array<point_type, 2> { return {_start, _end}; }
-};
 
 constexpr double TOL = 1e-12;
 

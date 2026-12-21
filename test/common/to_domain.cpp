@@ -7,6 +7,7 @@
 #include "quadints/common/get_domain_points.hpp"
 #include "quadints/quadratures/quads_segment.hpp"
 #include "quadints/quadratures/quads_triangle.hpp"
+#include "quadints/simplex/simplex.hpp"
 #include "test_utility.hpp"
 
 namespace {
@@ -16,7 +17,11 @@ using quadints::SoApoints;
 using quadints::to_domain;
 using quadints::to_domain_soa;
 using quadints::testing::point2d;
+using quadints::testing::Segment;
 using quadints::testing::Triangle;
+
+static_assert(quadints::segment<Segment, double>);
+static_assert(quadints::triangle<Triangle, double>);
 
 struct NoTraitsPoint {
     double x;
@@ -31,15 +36,6 @@ struct NoTraitsDomain {
 struct DummyDomain {
     using point_type = point2d;
     [[nodiscard]] double mes() const { return 1.0; }
-};
-
-struct TestSegment {
-    using point_type = double;
-    double _start;
-    double _end;
-
-    [[nodiscard]] constexpr auto mes() const -> double { return _end - _start; }
-    [[nodiscard]] constexpr auto vertices() const -> std::array<point_type, 2> { return {_start, _end}; }
 };
 
 template <typename QuadRule>
@@ -78,7 +74,7 @@ template <typename QuadRule>
 void CheckSegmentToDomainSoa() {
     using Points = SoApoints<double, QuadRule::n_points>;
 
-    const TestSegment segment{2.0, 5.0};
+    const Segment segment{2.0, 5.0};
     const auto soa = to_domain_soa<QuadRule::n_points>(segment, QuadRule::points);
     const auto aos = to_domain<QuadRule::n_points>(segment, QuadRule::points);
 
@@ -106,7 +102,7 @@ TEST(BatchToDomainSoaConceptTest, AcceptsTriangle) {
 
 TEST(BatchToDomainSoaConceptTest, AcceptsSegment) {
     using Quad = quadints::SegmentQuadrature<double, 3>;
-    static_assert(has_batch_to_domain_soa<TestSegment, Quad::point_type, TestSegment::point_type, Quad::n_points>);
+    static_assert(has_batch_to_domain_soa<Segment, Quad::point_type, Segment::point_type, Quad::n_points>);
 }
 
 TEST(BatchToDomainSoaConceptTest, RejectsDomainPointWithoutSoaTraits) {

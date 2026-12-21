@@ -36,6 +36,14 @@ inline auto norm(const point2d& p) -> double {
     return std::sqrt((p.coords[0] * p.coords[0]) + (p.coords[1] * p.coords[1]));
 }
 
+struct Segment {
+    using point_type = double;
+    double _start;
+    double _end;
+    [[nodiscard]] constexpr auto mes() const -> double { return _end - _start; }
+    [[nodiscard]] constexpr auto vertices() const -> std::array<point_type, 2> { return {_start, _end}; }
+};
+
 struct Triangle {
     using point_type = point2d;
     std::array<point2d, 3> _vertices;
