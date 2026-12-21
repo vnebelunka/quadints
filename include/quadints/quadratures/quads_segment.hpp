@@ -5,7 +5,7 @@
 #include <numbers>
 
 #include "quadints/interface.hpp"
-#include "quadints/simplex/simplex.hpp"
+#include "quadints/simplex/to_domain.hpp"
 
 namespace quadints {
 

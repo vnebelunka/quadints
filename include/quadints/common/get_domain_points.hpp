@@ -1,5 +1,5 @@
-#ifndef QUADINTS_TO_DOMAIN_HPP
-#define QUADINTS_TO_DOMAIN_HPP
+#ifndef QUADINTS_GET_DOMAIN_POINTS_HPP
+#define QUADINTS_GET_DOMAIN_POINTS_HPP
 
 #include <array>
 #include <concepts>
@@ -79,4 +79,4 @@ auto get_domain_points(const Domain& cell, const std::vector<BarPointType>& poin
 }
 }  // namespace quadints
 
-#endif  // QUADINTS_TO_DOMAIN_HPP
+#endif  // QUADINTS_GET_DOMAIN_POINTS_HPP

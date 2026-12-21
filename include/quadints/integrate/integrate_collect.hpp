@@ -6,7 +6,7 @@
 
 #include "quadints/common/aligned_array.hpp"
 #include "quadints/common/common.hpp"
-#include "quadints/common/to_domain.hpp"
+#include "quadints/common/get_domain_points.hpp"
 #include "quadints/linalg/dot_product.hpp"
 #include "quadints/linalg/quadratic_form.hpp"
 

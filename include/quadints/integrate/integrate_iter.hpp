@@ -5,7 +5,7 @@
 #include <ranges>
 
 #include "quadints/common/common.hpp"
-#include "quadints/common/to_domain.hpp"
+#include "quadints/common/get_domain_points.hpp"
 #include "quadints/concepts.hpp"
 namespace quadints::detail {
 

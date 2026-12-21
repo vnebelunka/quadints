@@ -1,11 +1,10 @@
-#include "quadints/common/to_domain.hpp"
-
 #include <gtest/gtest.h>
 
 #include <array>
 #include <cstddef>
 #include <type_traits>
 
+#include "quadints/common/get_domain_points.hpp"
 #include "quadints/quadratures/quads_segment.hpp"
 #include "quadints/quadratures/quads_triangle.hpp"
 #include "test_utility.hpp"
