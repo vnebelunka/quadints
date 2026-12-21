@@ -19,7 +19,7 @@ auto to_domain_soa(const Domain& cell, const std::array<RefPoint, N>& ref_pts)
 
 namespace detail {
 template <typename Domain, typename RefPoint>
-constexpr auto to_domain_point(const Domain& cell, const RefPoint& ref_point) -> typename Domain::point_type {
+constexpr auto to_domain_point(const Domain& cell, const RefPoint& ref_point) -> Domain::point_type {
     if constexpr (requires { ref_point.to_domain(cell); }) {
         return ref_point.to_domain(cell);
     } else {
@@ -28,22 +28,27 @@ constexpr auto to_domain_point(const Domain& cell, const RefPoint& ref_point) ->
 }
 }  // namespace detail
 
+// concept for cheking soa version of to_domain interface. Works with N-element arrays and return N SoApoints
 template <typename Domain, typename RefPoint, typename DomainPoint, std::size_t N>
 concept has_batch_to_domain_soa =
     has_soa_traits<DomainPoint> && requires(const Domain& cell, const std::array<RefPoint, N>& ref_pts) {
         { to_domain_soa<N>(cell, ref_pts) } -> std::convertible_to<SoApoints<DomainPoint, N>>;
     };
 
+// concept for checking to_domain static version which works with N-elements arrays
 template <typename Domain, typename RefPoint, typename DomainPoint, std::size_t N>
 concept has_batch_to_domain = requires(const Domain& cell, const std::array<RefPoint, N>& ref_pts) {
     { to_domain<N>(cell, ref_pts) } -> std::convertible_to<std::array<DomainPoint, N>>;
 };
 
+// concept for checking to_domain dynamic version which works with std::vector
 template <typename Domain, typename RefPoint, typename DomainPoint>
 concept has_batch_to_domain_dynamic = requires(const Domain& cell, const std::vector<RefPoint>& ref_pts) {
     { to_domain(cell, ref_pts) } -> std::convertible_to<std::vector<DomainPoint>>;
 };
 
+// Static version of get_domain points which works with QuadRule::n_points arrays.
+// If `has_batch_to_domain` then call it, else uses pointwise fallback.
 template <typename QuadRule, typename Domain>
 auto get_domain_points(const Domain& cell) -> std::array<typename Domain::point_type, QuadRule::n_points> {
     std::array<typename Domain::point_type, QuadRule::n_points> res{};
@@ -58,6 +63,8 @@ auto get_domain_points(const Domain& cell) -> std::array<typename Domain::point_
     return res;
 }
 
+// Dynamic version of get_domain points which works with std::vector.
+// If `has_batch_to_domain_dynamic` then call it, else uses pointwise fallback.
 template <typename BarPointType, typename Domain>
 auto get_domain_points(const Domain& cell, const std::vector<BarPointType>& points) {
     if constexpr (has_batch_to_domain_dynamic<Domain, BarPointType, typename Domain::point_type>) {
