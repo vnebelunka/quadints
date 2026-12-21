@@ -11,7 +11,7 @@
 #include "splitter_triangle.hpp"
 namespace quadints {
 
-static constexpr size_t comptime_max_level = 5;
+static constexpr size_t comptime_max_level = 4;
 
 template <size_t Level>
 struct IntegrateDispatcher {
