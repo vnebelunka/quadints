@@ -6,6 +6,7 @@
 #include <cmath>
 #include <concepts>
 #include <cstddef>
+#include <limits>
 
 // required for arithemtic operations over bar_coords
 #include "quadints/simplex/barycentric_direction.hpp"
@@ -70,7 +71,7 @@ struct barycentric_coords {
             for (const auto& value : values) {
                 sum += value;
             }
-            assert(std::abs(sum - static_cast<Scalar>(1)) < std::numeric_limits<Scalar>::epsilon);
+            assert(std::abs(sum - static_cast<Scalar>(1)) < std::numeric_limits<Scalar>::epsilon());
         }
     }
 
