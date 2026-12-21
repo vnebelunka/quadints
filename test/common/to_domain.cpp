@@ -1,13 +1,13 @@
-#include "quadints/common/to_domain.hpp"
-
 #include <gtest/gtest.h>
 
 #include <array>
 #include <cstddef>
 #include <type_traits>
 
+#include "quadints/common/get_domain_points.hpp"
 #include "quadints/quadratures/quads_segment.hpp"
 #include "quadints/quadratures/quads_triangle.hpp"
+#include "quadints/simplex/simplex.hpp"
 #include "test_utility.hpp"
 
 namespace {
@@ -17,7 +17,11 @@ using quadints::SoApoints;
 using quadints::to_domain;
 using quadints::to_domain_soa;
 using quadints::testing::point2d;
+using quadints::testing::Segment;
 using quadints::testing::Triangle;
+
+static_assert(quadints::is_segment<Segment, double>);
+static_assert(quadints::is_triangle<Triangle, double>);
 
 struct NoTraitsPoint {
     double x;
@@ -32,16 +36,6 @@ struct NoTraitsDomain {
 struct DummyDomain {
     using point_type = point2d;
     [[nodiscard]] double mes() const { return 1.0; }
-};
-
-struct TestSegment {
-    using point_type = double;
-    double _start;
-    double _end;
-
-    [[nodiscard]] constexpr auto mes() const -> double { return _end - _start; }
-    [[nodiscard]] constexpr auto start() const -> double { return _start; }
-    [[nodiscard]] constexpr auto end() const -> double { return _end; }
 };
 
 template <typename QuadRule>
@@ -80,7 +74,7 @@ template <typename QuadRule>
 void CheckSegmentToDomainSoa() {
     using Points = SoApoints<double, QuadRule::n_points>;
 
-    const TestSegment segment{2.0, 5.0};
+    const Segment segment{2.0, 5.0};
     const auto soa = to_domain_soa<QuadRule::n_points>(segment, QuadRule::points);
     const auto aos = to_domain<QuadRule::n_points>(segment, QuadRule::points);
 
@@ -88,9 +82,9 @@ void CheckSegmentToDomainSoa() {
     static_assert(Points::dim == 1);
     static_assert(Points::n_points == QuadRule::n_points);
 
-    const double len = segment.end() - segment.start();
+    const auto vertices = segment.vertices();
     for (std::size_t i = 0; i < QuadRule::n_points; ++i) {
-        const double expected = segment.start() + (len * QuadRule::points[i].coords[0]);
+        const double expected = vertices[1] + ((vertices[0] - vertices[1]) * QuadRule::points[i].coords[0]);
 
         EXPECT_NEAR(soa.coord(0)[i], expected, 1e-12);
         EXPECT_NEAR(soa.coord(0)[i], aos[i], 1e-12);
@@ -108,7 +102,7 @@ TEST(BatchToDomainSoaConceptTest, AcceptsTriangle) {
 
 TEST(BatchToDomainSoaConceptTest, AcceptsSegment) {
     using Quad = quadints::SegmentQuadrature<double, 3>;
-    static_assert(has_batch_to_domain_soa<TestSegment, Quad::point_type, TestSegment::point_type, Quad::n_points>);
+    static_assert(has_batch_to_domain_soa<Segment, Quad::point_type, Segment::point_type, Quad::n_points>);
 }
 
 TEST(BatchToDomainSoaConceptTest, RejectsDomainPointWithoutSoaTraits) {

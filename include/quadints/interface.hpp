@@ -9,7 +9,7 @@
 #include <utility>
 
 #include "common/common.hpp"
-#include "common/to_domain.hpp"
+#include "common/get_domain_points.hpp"
 #include "concepts.hpp"
 #include "integrate/integrate_collect.hpp"
 #include "integrate/integrate_iter.hpp"

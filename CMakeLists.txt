@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 project(Quadints
-  VERSION 0.2.0
+  VERSION 0.3.0
   DESCRIPTION "Header-only numerical integration library"
   LANGUAGES CXX
 )
@@ -85,7 +85,7 @@ if(QUADINTS_INSTALL)
 
   write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/QuadintsConfigVersion.cmake"
-    VERSION 0.2.0${PROJECT_VERSION}
+    VERSION 0.3.0${PROJECT_VERSION}
     COMPATIBILITY SameMajorVersion
     ARCH_INDEPENDENT
   )

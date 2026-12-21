@@ -2,6 +2,25 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.3.0](https://github.com/vnebelunka/quadints/compare/e18b71763dc7cc5a9c9ea51a2bcd8d02f1962383..v0.3.0) - 2026-12-21
+#### Features
+- (**domain**) generalize segmen+triangle into simplex concept - ([005c67e](https://github.com/vnebelunka/quadints/commit/005c67e40e651d69ec0c29e822fb52817194d014)) - Mass Ilya
+- (**domain**) generalize bar_coords and bad_dirs - ([88a74dc](https://github.com/vnebelunka/quadints/commit/88a74dc16761b6f9e768ca852745278f17a26791)) - Mass Ilya
+#### Bug Fixes
+- (**comptime**) update 1d comptime maxlevel (for clang) - ([bd4372a](https://github.com/vnebelunka/quadints/commit/bd4372a46f359f4298f715b6a8c667483d724a7c)) - Mass Ilya
+- (**domain**) fix bar assert: epsilon -> epsilon() - ([a07adcd](https://github.com/vnebelunka/quadints/commit/a07adcd0c8141ee254fa4c4a1e6213c83a62319b)) - Mass Ilya
+#### Documentation
+- (**examples**) add checks if user's class define simplex triangle - ([3981f0c](https://github.com/vnebelunka/quadints/commit/3981f0c4e4cd6b8db7bd2719808fe5f36d5c6d5a)) - Mass Ilya
+- add comments to to_domain funcs - ([82a715d](https://github.com/vnebelunka/quadints/commit/82a715df018a572a7593e5bacb8b7dbb3cd90835)) - Mass Ilya
+#### Tests
+- (**domain**) add concept tests for segment and triangle - ([45ac47a](https://github.com/vnebelunka/quadints/commit/45ac47a4d1fbf43cb07923d4738fa0a88b357f41)) - Mass Ilya
+- (**domain**) add tests for new bar coords (constuctors, invarinats and arithmetic) - ([d6772a9](https://github.com/vnebelunka/quadints/commit/d6772a9ab9bad75f20e5888a3649809a37b62247)) - Mass Ilya
+#### Refactoring
+- (**domain**) rename concepts: add "is_[something]" - ([6831e7e](https://github.com/vnebelunka/quadints/commit/6831e7e1b3d397e099e929ca8036191d269ab7fd)) - Mass Ilya
+- split simplex into declaration and to_domain funcs. Rename common/to_domain into get_domain_points interface - ([61e1806](https://github.com/vnebelunka/quadints/commit/61e18065d11ab647f122b1e9c35e6cda908249e9)) - Mass Ilya
+
+- - -
+
 ## [v0.2.0](https://github.com/vnebelunka/quadints/compare/1c5d887973fa14a9e28a5eda0eafd68e69f68f82..v0.2.0) - 2026-12-19
 #### Features
 - (**SoA**) add SoA interface for 2d integrate_collect - ([4fb6a3d](https://github.com/vnebelunka/quadints/commit/4fb6a3d13e1e0710f9567e80605f46fc68b31546)) - Mass Ilya

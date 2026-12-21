@@ -5,6 +5,7 @@
 #include <ranges>
 
 #include "quadints/common/common.hpp"
+#include "quadints/common/get_domain_points.hpp"
 #include "quadints/concepts.hpp"
 namespace quadints::detail {
 
@@ -19,7 +20,7 @@ constexpr auto integrate_iter(Func&& f, const Domain& cell) -> std::invoke_resul
     for (; points_it != points_end; ++points_it, ++weights_it) {
         const auto& ref_point = *points_it;
         const auto weight = static_cast<Scalar>(*weights_it);  // convert to Scalar
-        const auto point = ref_point.to_domain(cell);
+        const auto point = to_domain_point(cell, ref_point);
         res += std::invoke(f, point) * weight;
     }
     return res * cell.mes();
@@ -38,12 +39,12 @@ constexpr auto integrate2_iter(Func&& f, const Domain1& cell1, const Domain2& ce
     for (; points1_it != points1_end; ++points1_it, ++weights1_it) {
         const auto& ref_point1 = *points1_it;
         const auto weight1 = static_cast<Scalar>(*weights1_it);
-        const auto point1 = ref_point1.to_domain(cell1);
+        const auto point1 = to_domain_point(cell1, ref_point1);
         for (auto weights2_it = std::begin(QuadRule2::weights), points2_it = std::begin(QuadRule2::points);
              points2_it != std::end(QuadRule2::points); ++points2_it, ++weights2_it) {
             const auto& ref_point2 = *points2_it;
             const auto weight2 = static_cast<Scalar>(*weights2_it);
-            const auto point2 = ref_point2.to_domain(cell2);
+            const auto point2 = to_domain_point(cell2, ref_point2);
             res += std::invoke(f, point1, point2) * weight1 * weight2;
         }
     }
@@ -61,7 +62,7 @@ constexpr auto integrate_iter(Func&& f, const Domain& cell, const std::vector<Qu
     for (; points_it != points_end; ++points_it, ++weights_it) {
         const auto& ref_point = *points_it;
         const auto weight = static_cast<Scalar>(*weights_it);  // convert to Scalar
-        const auto point = ref_point.to_domain(cell);
+        const auto point = to_domain_point(cell, ref_point);
         res += std::invoke(f, point) * weight;
     }
     return res * cell.mes();
@@ -87,12 +88,12 @@ constexpr auto integrate2_iter(Func&& f, const Domain1& cell_x, const Domain2& c
     for (; points1_it != points1_end; ++points1_it, ++weights1_it) {
         const auto& ref_point1 = *points1_it;
         const auto weight1 = static_cast<Scalar>(*weights1_it);
-        const auto point1 = ref_point1.to_domain(cell_x);
+        const auto point1 = to_domain_point(cell_x, ref_point1);
         for (auto weights2_it = std::begin(quad_rule_weights_y), points2_it = std::begin(quad_rule_points_y);
              points2_it != std::end(quad_rule_points_y); ++points2_it, ++weights2_it) {
             const auto& ref_point2 = *points2_it;
             const auto weight2 = static_cast<Scalar>(*weights2_it);
-            const auto point2 = ref_point2.to_domain(cell_y);
+            const auto point2 = to_domain_point(cell_y, ref_point2);
             res += std::invoke(f, point1, point2) * weight1 * weight2;
         }
     }

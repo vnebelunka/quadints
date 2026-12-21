@@ -1,72 +1,18 @@
 #ifndef SEGMENT_QUADS_HPP
 #define SEGMENT_QUADS_HPP
 #include <array>
-#include <concepts>
+#include <cstddef>
 #include <numbers>
 
 #include "quadints/interface.hpp"
+#include "quadints/simplex/to_domain.hpp"
 
 namespace quadints {
-
-template <typename T, typename Scalar>
-concept segment = requires(T s) {
-    typename T::point_type;
-    requires banach_vec<typename T::point_type, Scalar>;
-    { s.start() } -> std::convertible_to<typename T::point_type>;
-    { s.end() } -> std::convertible_to<typename T::point_type>;
-};
 
 template <typename Scalar, unsigned int n_points>
 struct SegmentQuadrature {
     static_assert(true);
 };
-
-template <typename Scalar>
-struct barycentric_segment {
-    using point_type = std::array<Scalar, 1>;
-    point_type coords;
-    template <typename segment_t>
-        requires segment<segment_t, Scalar>
-    constexpr auto to_domain(const segment_t& s) const {
-        return s.start() + ((s.end() - s.start()) * coords[0]);
-    }
-};
-
-template <size_t N_points, typename segment_t, typename Scalar>
-constexpr auto to_domain(const segment_t& s, const std::array<barycentric_segment<Scalar>, N_points>& coords) {
-    std::array<typename segment_t::point_type, N_points> result{};
-    auto len = s.end() - s.start();
-    for (size_t i = 0; i < N_points; ++i) {
-        result[i] = s.start() + (len * coords[i].coords[0]);
-    }
-    return result;
-}
-
-template <size_t N_points, typename segment_t, typename Scalar = typename segment_t::point_type>
-    requires has_soa_traits<typename segment_t::point_type> && requires(const segment_t& s) {
-        typename segment_t::point_type;
-        { s.start() } -> std::convertible_to<typename segment_t::point_type>;
-        { s.end() } -> std::convertible_to<typename segment_t::point_type>;
-        { s.end() - s.start() } -> std::convertible_to<typename segment_t::point_type>;
-    }
-constexpr auto to_domain_soa(const segment_t& s, const std::array<barycentric_segment<Scalar>, N_points>& coords)
-    -> SoApoints<typename segment_t::point_type, N_points> {
-    using Point = typename segment_t::point_type;
-    using SoA = SoApoints<Point, N_points>;
-
-    const auto start = s.start();
-    const auto len = s.end() - s.start();
-
-    SoA result{};
-    for (std::size_t component = 0; component < SoA::dim; ++component) {
-        const auto start_c = soa_traits<Point>::get(start, component);
-        const auto len_c = soa_traits<Point>::get(len, component);
-        for (std::size_t i = 0; i < N_points; ++i) {
-            result.coord(component)[i] = start_c + (len_c * coords[i].coords[0]);
-        }
-    }
-    return result;
-}
 
 template <typename Scalar>
 struct SegmentQuadrature<Scalar, 1> {
