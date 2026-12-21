@@ -1,4 +1,4 @@
-#include "quadints/barycentric/barycentric.hpp"
+#include "quadints/simplex/barycentric.hpp"
 
 #include <gtest/gtest.h>
 

@@ -40,8 +40,7 @@ struct TestSegment {
     double _end;
 
     [[nodiscard]] constexpr auto mes() const -> double { return _end - _start; }
-    [[nodiscard]] constexpr auto start() const -> double { return _start; }
-    [[nodiscard]] constexpr auto end() const -> double { return _end; }
+    [[nodiscard]] constexpr auto vertices() const -> std::array<point_type, 2> { return {_start, _end}; }
 };
 
 template <typename QuadRule>
@@ -88,9 +87,9 @@ void CheckSegmentToDomainSoa() {
     static_assert(Points::dim == 1);
     static_assert(Points::n_points == QuadRule::n_points);
 
-    const double len = segment.end() - segment.start();
+    const auto vertices = segment.vertices();
     for (std::size_t i = 0; i < QuadRule::n_points; ++i) {
-        const double expected = segment.start() + (len * QuadRule::points[i].coords[0]);
+        const double expected = vertices[1] + ((vertices[0] - vertices[1]) * QuadRule::points[i].coords[0]);
 
         EXPECT_NEAR(soa.coord(0)[i], expected, 1e-12);
         EXPECT_NEAR(soa.coord(0)[i], aos[i], 1e-12);

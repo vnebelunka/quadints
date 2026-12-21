@@ -20,8 +20,7 @@ struct Segment {
     double _start;
     double _end;
     [[nodiscard]] constexpr auto mes() const -> double { return _end - _start; }
-    [[nodiscard]] constexpr auto start() const -> double { return _start; }
-    [[nodiscard]] constexpr auto end() const -> double { return _end; }
+    [[nodiscard]] constexpr auto vertices() const -> std::array<point_type, 2> { return {_start, _end}; }
 };
 
 constexpr double TOL = 1e-12;

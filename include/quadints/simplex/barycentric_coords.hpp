@@ -8,7 +8,7 @@
 #include <cstddef>
 
 // required for arithemtic operations over bar_coords
-#include "quadints/barycentric/barycentric_direction.hpp"
+#include "quadints/simplex/barycentric_direction.hpp"
 
 namespace quadints {
 
@@ -30,6 +30,9 @@ template <typename Scalar, std::size_t Dim>
 struct barycentric_coords {
     /// Stored barycentric components; the last coordinate is not stored.
     std::array<Scalar, Dim> coords{};
+
+    static constexpr std::size_t dim = Dim;
+    using scalar_type = Scalar;
 
     /// Constructs coordinates at the last simplex vertex.
     constexpr barycentric_coords() noexcept = default;

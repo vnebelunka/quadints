@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <type_traits>
 
-#include "quadints/barycentric/barycentric_coords.hpp"
+#include "quadints/simplex/barycentric_coords.hpp"
 
 namespace {
 

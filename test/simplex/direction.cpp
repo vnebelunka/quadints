@@ -5,7 +5,7 @@
 #include <limits>
 #include <type_traits>
 
-#include "quadints/barycentric/barycentric_direction.hpp"
+#include "quadints/simplex/barycentric_direction.hpp"
 
 namespace {
 
